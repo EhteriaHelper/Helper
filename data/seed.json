@@ -1,0 +1,73 @@
+{
+  "characters": [
+    { "name": "DokiDoki", "rarity": "SSR", "type": "Constant", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Mio", "rarity": "SSR", "type": "Constant", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Massiah", "rarity": "SSR", "type": "Constant", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Yeli", "rarity": "SSR", "type": "Constant", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Shadow Sania", "rarity": "SSR", "type": "Disorder", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Liliam", "rarity": "SSR", "type": "Disorder", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Lily", "rarity": "SSR", "type": "Disorder", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Heinrich", "rarity": "SSR", "type": "Disorder", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Kloss", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Fuqiu", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Celince", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Rilmocha", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Freya", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Hoyan", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Lilith", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Rahu", "rarity": "SSR", "type": "Hollow", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Nahor", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Rosa", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Borgne", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Tsukiyo Mi", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Xiada", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Tiamat", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Lingluo", "rarity": "SSR", "type": "Odd", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Helkid", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Veronika", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Holden", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Beyontin", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Lian", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Mia", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" },
+    { "name": "Khloros", "rarity": "SSR", "type": "Reason", "level": 1, "stars": 4, "dupes": 0, "imageUrl": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" }
+
+  ],
+  "resources": [
+    { "name": "Anima Imprint", "quality": "Blue", "category": "Reason Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Purple", "category": "Reason Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Orange", "category": "Reason Prowess", "defaultQty": 0 },
+    
+    { "name": "Anima Imprint", "quality": "Blue", "category": "Disorder Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Purple", "category": "Disorder Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Orange", "category": "Disorder Prowess", "defaultQty": 0 },
+    
+    { "name": "Anima Imprint", "quality": "Blue", "category": "Hollow Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Purple", "category": "Hollow Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Orange", "category": "Hollow Prowess", "defaultQty": 0 },
+    
+    { "name": "Anima Imprint", "quality": "Blue", "category": "Constant Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Purple", "category": "Constant Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Orange", "category": "Constant Prowess", "defaultQty": 0 },
+    
+    { "name": "Anima Imprint", "quality": "Blue", "category": "Odd Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Purple", "category": "Odd Prowess", "defaultQty": 0 },
+    { "name": "Anima Imprint", "quality": "Orange", "category": "Odd Prowess", "defaultQty": 0 },
+
+    { "name": "Blue Shadowprint", "quality": "Blue", "category": "Shadowprint", "defaultQty": 0 },
+    { "name": "Purple Shadowprint", "quality": "Purple", "category": "Shadowprint", "defaultQty": 0 },
+    { "name": "Orange Shadowprint", "quality": "Orange", "category": "Shadowprint", "defaultQty": 0 },
+    { "name": "Red Shadowprint", "quality": "Red", "category": "Shadowprint", "defaultQty": 0 },
+    
+    { "name": "Micro Lattice", "quality": "Blue", "category": "Lattice", "defaultQty": 0 },
+    { "name": "Evolution Lattice", "quality": "Purple", "category": "Lattice", "defaultQty": 0 },
+    { "name": "Perfect Lattice", "quality": "Orange", "category": "Lattice", "defaultQty": 0 },
+    
+    { "name": "Primary Investigation Record", "quality": "Blue", "category": "Investigation Record", "defaultQty": 0 },
+    { "name": "Intermediate Investigation Record", "quality": "Purple", "category": "Investigation Record", "defaultQty": 0 },
+    { "name": "Advanced Investigation Record", "quality": "Orange", "category": "Investigation Record", "defaultQty": 0 }
+
+
+  ]
+}
+
+

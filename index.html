@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Materials Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Materials Tracker</h1>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab active" data-target="#dashboard" role="tab" aria-selected="true">Dashboard</button>
+        <button class="tab" data-target="#characters" role="tab">Characters</button>
+        <button class="tab" data-target="#resources" role="tab">Resources</button>
+        <button class="tab" data-target="#templates" role="tab">Templates</button>
+        <button class="tab" data-target="#inventory" role="tab">Inventory</button>
+        <button class="tab" data-target="#assignments" role="tab">Assignments</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Dashboard -->
+      <section id="dashboard" class="panel active" role="tabpanel">
+        <h2>Overview</h2>
+        <p class="muted">See totals across all characters: owned vs. needed vs. deficit by resource.</p>
+        <div id="dashboard-empty" class="empty-state" hidden>
+          <p>No data yet. Add resources, inventory, and assignments to see the overview.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="table" id="dashboard-table" aria-describedby="dashboard">
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Owned</th>
+                <th>Needed</th>
+                <th>Deficit</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details class="note">
+          <summary>About deficit calculation</summary>
+          <p>Owned amounts are global. Deficit is max(0, total needed across all characters − owned). No per-character reservation is enforced.</p>
+        </details>
+      </section>
+
+      <!-- Characters -->
+      <section id="characters" class="panel" role="tabpanel">
+        <h2>Characters</h2>
+        <div class="card toolbar">
+          <div class="form-field">
+            <label for="character-filter-rarity">Filter by rarity</label>
+            <select id="character-filter-rarity">
+              <option value="">All</option>
+              <option value="R">R</option>
+              <option value="SR">SR</option>
+              <option value="SSR">SSR</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="character-filter-type">Filter by type</label>
+            <select id="character-filter-type">
+              <option value="">All</option>
+              <option value="Reason">Reason</option>
+              <option value="Hollow">Hollow</option>
+              <option value="Odd">Odd</option>
+              <option value="Disorder">Disorder</option>
+              <option value="Constant">Constant</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button id="character-filter-clear" class="btn">Clear</button>
+          </div>
+        </div>
+        <form id="character-form" class="card form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="character-name">Name</label>
+            <input id="character-name" name="name" type="text" required placeholder="e.g., Aria" />
+          </div>
+          <div class="form-field">
+            <label for="character-rarity">Rarity (optional)</label>
+            <select id="character-rarity" name="rarity">
+              <option value="">None</option>
+              <option value="R">R</option>
+              <option value="SR">SR</option>
+              <option value="SSR">SSR</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="character-type">Type (optional)</label>
+            <select id="character-type" name="type">
+              <option value="">None</option>
+              <option value="Reason">Reason</option>
+              <option value="Hollow">Hollow</option>
+              <option value="Odd">Odd</option>
+              <option value="Disorder">Disorder</option>
+              <option value="Constant">Constant</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="character-level">Level (1-50)</label>
+            <input id="character-level" name="level" type="number" min="1" max="50" step="1" placeholder="1" />
+          </div>
+          <div class="form-field">
+            <label for="character-stars">Stars (2-6)</label>
+            <input id="character-stars" name="stars" type="number" min="2" max="6" step="1" placeholder="2" />
+          </div>
+          <div class="form-field">
+            <label for="character-dupes">Dupes (0-5)</label>
+            <input id="character-dupes" name="dupes" type="number" min="0" max="5" step="1" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label for="character-image">Image</label>
+            <input id="character-image" name="image" type="file" accept="image/*" />
+          </div>
+          <div class="form-field">
+            <label for="character-template">Apply template (optional)</label>
+            <select id="character-template" name="template">
+              <option value="">None</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add Character</button>
+          </div>
+        </form>
+
+        <ul id="character-list" class="grid-list"></ul>
+        <div id="characters-empty" class="empty-state" hidden>
+          <p>No characters yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Templates -->
+      <section id="templates" class="panel" role="tabpanel">
+        <h2>Assignment Templates</h2>
+        <form id="template-form" class="card form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="template-name">Template name</label>
+            <input id="template-name" type="text" required placeholder="e.g., Prowess (Reason) starter" />
+          </div>
+          <div class="form-actions">
+            <button id="template-add-line" type="button" class="btn">Add line</button>
+            <button id="template-save" type="submit" class="btn primary">Save Template</button>
+          </div>
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <div id="template-lines" class="table-scroll">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width:60%">Resource</th>
+                    <th style="width:20%">Quantity</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </form>
+
+        <div class="table-scroll">
+          <table class="table" id="templates-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Lines</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources" class="panel" role="tabpanel">
+        <h2>Resource Types</h2>
+        <form id="resource-form" class="card form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="resource-name">Name</label>
+            <input id="resource-name" name="name" type="text" required placeholder="e.g., Iron Ore" />
+          </div>
+          <div class="form-field">
+            <label for="resource-category">Category (optional)</label>
+            <input id="resource-category" name="category" type="text" placeholder="e.g., Reason anima imprint" />
+          </div>
+          <div class="form-field">
+            <label for="resource-quality">Quality</label>
+            <select id="resource-quality" name="quality" required>
+              <option value="Blue">Blue</option>
+              <option value="Purple">Purple</option>
+              <option value="Orange">Orange</option>
+              <option value="Red">Red</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="resource-default-qty">Default needed qty per character (optional)</label>
+            <input id="resource-default-qty" name="defaultQty" type="number" min="0" step="1" placeholder="e.g., 10" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add Resource</button>
+          </div>
+        </form>
+
+        <div class="table-scroll">
+          <table class="table" id="resources-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Quality</th>
+                <th>Default Needed</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="resources-empty" class="empty-state" hidden>
+          <p>No resources yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section id="inventory" class="panel" role="tabpanel">
+        <h2>Inventory (Owned)</h2>
+        <p class="muted">Enter how much of each resource you currently own.</p>
+        <div id="inventory-empty" class="empty-state" hidden>
+          <p>Add resources first to track inventory.</p>
+        </div>
+        <form id="inventory-form" class="card">
+          <div id="inventory-list" class="inventory-grid"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save Inventory</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Assignments -->
+      <section id="assignments" class="panel" role="tabpanel">
+        <h2>Assignments</h2>
+        <form id="assignment-form" class="card form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="assignment-character">Character</label>
+            <select id="assignment-character" name="character" required></select>
+          </div>
+          <div class="form-field">
+            <label for="assignment-resource">Resource</label>
+            <select id="assignment-resource" name="resource" required></select>
+          </div>
+          <div class="form-field">
+            <label for="assignment-qty">Needed quantity</label>
+            <input id="assignment-qty" name="quantity" type="number" min="0" step="1" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Assign</button>
+          </div>
+        </form>
+
+        <div id="assignments-empty" class="empty-state" hidden>
+          <p>Add characters and resources to create assignments.</p>
+        </div>
+
+        
+
+        <div class="table-scroll">
+          <table class="table" id="assignments-table">
+            <thead>
+              <tr>
+                <th>Character</th>
+                <th>Resource</th>
+                <th>Needed</th>
+                <th>Owned</th>
+                <th>Deficit</th>
+                <th>Complete <label class="muted" style="font-weight: normal; margin-left: 8px;"><input id="assignments-hide-completed" type="checkbox" /> Hide Completed</label></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Character Edit Modal -->
+    <div id="character-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="character-modal-title">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog card">
+        <div class="modal-header">
+          <h3 id="character-modal-title">Edit Character</h3>
+          <button class="btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+        <form id="character-edit-form" class="form-grid">
+          <input type="hidden" id="character-edit-id" />
+          <div class="form-field">
+            <label for="character-edit-name">Name</label>
+            <input id="character-edit-name" type="text" required />
+          </div>
+          <div class="form-field">
+            <label for="character-edit-rarity">Rarity</label>
+            <select id="character-edit-rarity">
+              <option value="">None</option>
+              <option value="R">R</option>
+              <option value="SR">SR</option>
+              <option value="SSR">SSR</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="character-edit-type">Type</label>
+            <select id="character-edit-type">
+              <option value="">None</option>
+              <option value="Reason">Reason</option>
+              <option value="Hollow">Hollow</option>
+              <option value="Odd">Odd</option>
+              <option value="Disorder">Disorder</option>
+              <option value="Constant">Constant</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="character-edit-level">Level (1-50)</label>
+            <input id="character-edit-level" type="number" min="1" max="50" step="1" />
+          </div>
+          <div class="form-field">
+            <label for="character-edit-stars">Stars (2-6)</label>
+            <input id="character-edit-stars" type="number" min="2" max="6" step="1" />
+          </div>
+          <div class="form-field">
+            <label for="character-edit-dupes">Dupes (0-5)</label>
+            <input id="character-edit-dupes" type="number" min="0" max="5" step="1" />
+          </div>
+          <div class="form-field">
+            <label for="character-edit-image">Replace image</label>
+            <input id="character-edit-image" type="file" accept="image/*" />
+          </div>
+          <div class="form-field">
+            <label>
+              <input id="character-edit-clear-image" type="checkbox" /> Remove uploaded image
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" data-close>Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Resource Edit Modal -->
+    <div id="resource-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="resource-modal-title">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog card">
+        <div class="modal-header">
+          <h3 id="resource-modal-title">Edit Resource</h3>
+          <button class="btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+        <form id="resource-edit-form" class="form-grid">
+          <input type="hidden" id="resource-edit-id" />
+          <div class="form-field">
+            <label for="resource-edit-name">Name</label>
+            <input id="resource-edit-name" type="text" required />
+          </div>
+          <div class="form-field">
+            <label for="resource-edit-category">Category</label>
+            <input id="resource-edit-category" type="text" placeholder="Optional" />
+          </div>
+          <div class="form-field">
+            <label for="resource-edit-quality">Quality</label>
+            <select id="resource-edit-quality" required>
+              <option value="Blue">Blue</option>
+              <option value="Purple">Purple</option>
+              <option value="Orange">Orange</option>
+              <option value="Red">Red</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="resource-edit-default">Default needed qty per character</label>
+            <input id="resource-edit-default" type="number" min="0" step="1" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" data-close>Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <button id="export-btn" class="btn">Export</button>
+        <label class="btn">
+          Import
+          <input id="import-input" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+      <div class="footer-right">
+        <button id="reset-btn" class="btn danger" title="Clear all data from this browser">Reset</button>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
