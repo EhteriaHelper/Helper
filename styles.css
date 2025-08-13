@@ -169,6 +169,10 @@ body {
 .inv-content { padding: 10px 12px 12px 12px; border-top: 1px solid var(--border); }
 .inv-content .inventory-grid { margin-top: 0; }
 
+/* Category management collapsible */
+.card.collapsed .inv-header .caret { transform: rotate(-45deg); }
+.card.collapsed .inv-content { display: none; }
+
 .empty-state { margin-top: 12px; color: var(--muted); }
 .muted { color: var(--muted); }
 
@@ -204,7 +208,94 @@ body {
 .modal { position: fixed; inset: 0; display: none; }
 .modal.show { display: block; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
-.modal-dialog { position: relative; max-width: 760px; margin: 5vh auto; z-index: 1; }
+.modal-dialog { position: relative; max-width: 760px; max-height: 90vh; margin: 5vh auto; z-index: 1; overflow: hidden; }
 .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+.modal-body {
+  max-height: calc(90vh - 120px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--text);
+}
+
+/* To-Do List Styles */
+.rewards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.reward-row .reward-resource {
+  flex: 2;
+}
+
+.reward-row .reward-quantity {
+  flex: 1;
+  min-width: 80px;
+}
+
+.reward-row .remove-reward {
+  padding: 8px;
+  min-width: 32px;
+  height: 38px;
+}
+
+.todo-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-status input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.todo-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.todo-reward-tag {
+  background: var(--primary);
+  color: #0b1029;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Modal form styling */
+.modal .form-grid {
+  grid-template-columns: 1fr;
+}
+
+.modal .form-field[style*="grid-column: 1 / -1"] {
+  grid-column: 1 / -1;
+}
 
 

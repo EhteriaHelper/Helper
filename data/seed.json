@@ -33,41 +33,1259 @@
 
   ],
   "resources": [
-    { "name": "Anima Imprint", "quality": "Blue", "category": "Reason Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Purple", "category": "Reason Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Orange", "category": "Reason Prowess", "defaultQty": 0 },
-    
-    { "name": "Anima Imprint", "quality": "Blue", "category": "Disorder Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Purple", "category": "Disorder Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Orange", "category": "Disorder Prowess", "defaultQty": 0 },
-    
-    { "name": "Anima Imprint", "quality": "Blue", "category": "Hollow Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Purple", "category": "Hollow Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Orange", "category": "Hollow Prowess", "defaultQty": 0 },
-    
-    { "name": "Anima Imprint", "quality": "Blue", "category": "Constant Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Purple", "category": "Constant Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Orange", "category": "Constant Prowess", "defaultQty": 0 },
-    
-    { "name": "Anima Imprint", "quality": "Blue", "category": "Odd Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Purple", "category": "Odd Prowess", "defaultQty": 0 },
-    { "name": "Anima Imprint", "quality": "Orange", "category": "Odd Prowess", "defaultQty": 0 },
-
-    { "name": "Blue Shadowprint", "quality": "Blue", "category": "Shadowprint", "defaultQty": 0 },
-    { "name": "Purple Shadowprint", "quality": "Purple", "category": "Shadowprint", "defaultQty": 0 },
-    { "name": "Orange Shadowprint", "quality": "Orange", "category": "Shadowprint", "defaultQty": 0 },
-    { "name": "Red Shadowprint", "quality": "Red", "category": "Shadowprint", "defaultQty": 0 },
-    
-    { "name": "Micro Lattice", "quality": "Blue", "category": "Lattice", "defaultQty": 0 },
-    { "name": "Evolution Lattice", "quality": "Purple", "category": "Lattice", "defaultQty": 0 },
-    { "name": "Perfect Lattice", "quality": "Orange", "category": "Lattice", "defaultQty": 0 },
-    
-    { "name": "Primary Investigation Record", "quality": "Blue", "category": "Investigation Record", "defaultQty": 0 },
-    { "name": "Intermediate Investigation Record", "quality": "Purple", "category": "Investigation Record", "defaultQty": 0 },
-    { "name": "Advanced Investigation Record", "quality": "Orange", "category": "Investigation Record", "defaultQty": 0 }
-
-
+    {
+      "id": "res_me4l6ycb_wta2x1",
+      "name": "Anima Imprint",
+      "category": "Reason Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_jrd0kp",
+      "name": "Anima Imprint",
+      "category": "Reason Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_fod1yb",
+      "name": "Anima Imprint",
+      "category": "Reason Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_g2m033",
+      "name": "Anima Imprint",
+      "category": "Disorder Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_yjwmu2",
+      "name": "Anima Imprint",
+      "category": "Disorder Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_d022jl",
+      "name": "Anima Imprint",
+      "category": "Disorder Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_cyscpi",
+      "name": "Anima Imprint",
+      "category": "Hollow Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_rw5s5x",
+      "name": "Anima Imprint",
+      "category": "Hollow Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_y532gx",
+      "name": "Anima Imprint",
+      "category": "Hollow Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_qs6r37",
+      "name": "Anima Imprint",
+      "category": "Constant Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_x27y3z",
+      "name": "Anima Imprint",
+      "category": "Constant Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_rhrbh5",
+      "name": "Anima Imprint",
+      "category": "Constant Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_32cryg",
+      "name": "Anima Imprint",
+      "category": "Odd Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_5417so",
+      "name": "Anima Imprint",
+      "category": "Odd Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_sx430s",
+      "name": "Anima Imprint",
+      "category": "Odd Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_jj4pnw",
+      "name": "Blue Shadowprint",
+      "category": "Shadowprint",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_4ikjij",
+      "name": "Purple Shadowprint",
+      "category": "Shadowprint",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_figrh8",
+      "name": "Orange Shadowprint",
+      "category": "Shadowprint",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_k1kzwq",
+      "name": "Red Shadowprint",
+      "category": "Shadowprint",
+      "quality": "Red",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_m7pfg8",
+      "name": "Micro Lattice",
+      "category": "Lattice",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_4zihmy",
+      "name": "Evolution Lattice",
+      "category": "Lattice",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_7f5x12",
+      "name": "Perfect Lattice",
+      "category": "Lattice",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_9p6ih0",
+      "name": "Primary Investigation Record",
+      "category": "Investigation Record",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_wubh5d",
+      "name": "Intermediate Investigation Record",
+      "category": "Investigation Record",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_me4l6ycb_n52lbz",
+      "name": "Advanced Investigation Record",
+      "category": "Investigation Record",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9ev9d_wbiryl",
+      "name": "Coins",
+      "category": "Currency",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9f55t_10zxv4",
+      "name": "Training Data",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9feaz_4cx7rx",
+      "name": "Reconfiguration Chips",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9fsgw_5qtbcf",
+      "name": "Gems",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9genb_gsis3i",
+      "name": "Anima Prototype",
+      "category": "Summons",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9gnov_ad2icd",
+      "name": "Apex Prototype",
+      "category": "Summons",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9mjs9_x8o6ru",
+      "name": "Perfect Lattice Fragment",
+      "category": "Lattice",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9mzo3_0jbzl7",
+      "name": "Enhanced Prototype Fragment",
+      "category": "Summons",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9nkfm_fd7ac0",
+      "name": "Primary Prowess Supply Pack",
+      "category": "Prowess",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9nv83_abclue",
+      "name": "Intermediate Prowess Supply Pack",
+      "category": "Prowess",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9o2hw_m4f7wc",
+      "name": "Advanced Prowess Supply Pack",
+      "category": "Prowess",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9ofee_saz2hi",
+      "name": "Mental Stabilizer",
+      "category": "Currency",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_mea9ondl_elggps",
+      "name": "Stability",
+      "category": "Currency",
+      "quality": "Blue",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_meaa3b3g_5tto9g",
+      "name": "Union Coin",
+      "category": "Currency",
+      "quality": "Purple",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_meaal67j_lemebq",
+      "name": "Anima Crystal Point",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_meac5f15_rye88b",
+      "name": "Arena Star Emblem",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_meacfhlf_aldy30",
+      "name": "Enhanced Prototype",
+      "category": "Summons",
+      "quality": "Orange",
+      "defaultQty": 0
+    },
+    {
+      "id": "res_meaciq0g_3yh9im",
+      "name": "Decisive Star Emblem",
+      "category": "Currency",
+      "quality": "Orange",
+      "defaultQty": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl_me4l6zw6_rpxf4r",
+      "name": "Reason R starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_wta2x1",
+          "quantity": 1320
+        },
+        {
+          "resourceId": "res_me4l6ycb_jrd0kp",
+          "quantity": 435
+        },
+        {
+          "resourceId": "res_me4l6ycb_fod1yb",
+          "quantity": 105
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_tt67d3",
+      "name": "Reason SR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_wta2x1",
+          "quantity": 2640
+        },
+        {
+          "resourceId": "res_me4l6ycb_jrd0kp",
+          "quantity": 870
+        },
+        {
+          "resourceId": "res_me4l6ycb_fod1yb",
+          "quantity": 210
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_2borj8",
+      "name": "Reason SSR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_wta2x1",
+          "quantity": 3960
+        },
+        {
+          "resourceId": "res_me4l6ycb_jrd0kp",
+          "quantity": 1305
+        },
+        {
+          "resourceId": "res_me4l6ycb_fod1yb",
+          "quantity": 315
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_xfggd3",
+      "name": "Odd R starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_32cryg",
+          "quantity": 1320
+        },
+        {
+          "resourceId": "res_me4l6ycb_5417so",
+          "quantity": 435
+        },
+        {
+          "resourceId": "res_me4l6ycb_sx430s",
+          "quantity": 105
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_ii6d2g",
+      "name": "Odd SR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_32cryg",
+          "quantity": 2640
+        },
+        {
+          "resourceId": "res_me4l6ycb_5417so",
+          "quantity": 870
+        },
+        {
+          "resourceId": "res_me4l6ycb_sx430s",
+          "quantity": 210
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_ampafp",
+      "name": "Odd SSR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_32cryg",
+          "quantity": 3960
+        },
+        {
+          "resourceId": "res_me4l6ycb_5417so",
+          "quantity": 1305
+        },
+        {
+          "resourceId": "res_me4l6ycb_sx430s",
+          "quantity": 315
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_hyhkxm",
+      "name": "Disorder R starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_g2m033",
+          "quantity": 1320
+        },
+        {
+          "resourceId": "res_me4l6ycb_yjwmu2",
+          "quantity": 435
+        },
+        {
+          "resourceId": "res_me4l6ycb_d022jl",
+          "quantity": 105
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_m2mv9t",
+      "name": "Disorder SR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_g2m033",
+          "quantity": 2640
+        },
+        {
+          "resourceId": "res_me4l6ycb_yjwmu2",
+          "quantity": 870
+        },
+        {
+          "resourceId": "res_me4l6ycb_d022jl",
+          "quantity": 210
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_0cyewx",
+      "name": "Disorder SSR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_g2m033",
+          "quantity": 3960
+        },
+        {
+          "resourceId": "res_me4l6ycb_yjwmu2",
+          "quantity": 1305
+        },
+        {
+          "resourceId": "res_me4l6ycb_d022jl",
+          "quantity": 315
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_vp156e",
+      "name": "Hollow R starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_cyscpi",
+          "quantity": 1320
+        },
+        {
+          "resourceId": "res_me4l6ycb_rw5s5x",
+          "quantity": 435
+        },
+        {
+          "resourceId": "res_me4l6ycb_y532gx",
+          "quantity": 105
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_74oxs1",
+      "name": "Hollow SR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_cyscpi",
+          "quantity": 2640
+        },
+        {
+          "resourceId": "res_me4l6ycb_rw5s5x",
+          "quantity": 870
+        },
+        {
+          "resourceId": "res_me4l6ycb_y532gx",
+          "quantity": 210
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_eqz0a7",
+      "name": "Hollow SSR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_cyscpi",
+          "quantity": 3960
+        },
+        {
+          "resourceId": "res_me4l6ycb_rw5s5x",
+          "quantity": 1305
+        },
+        {
+          "resourceId": "res_me4l6ycb_y532gx",
+          "quantity": 315
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_sjpnr0",
+      "name": "Constant R starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_qs6r37",
+          "quantity": 1320
+        },
+        {
+          "resourceId": "res_me4l6ycb_x27y3z",
+          "quantity": 435
+        },
+        {
+          "resourceId": "res_me4l6ycb_rhrbh5",
+          "quantity": 105
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_f7l6l5",
+      "name": "Constant SR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_qs6r37",
+          "quantity": 2640
+        },
+        {
+          "resourceId": "res_me4l6ycb_x27y3z",
+          "quantity": 870
+        },
+        {
+          "resourceId": "res_me4l6ycb_rhrbh5",
+          "quantity": 210
+        }
+      ]
+    },
+    {
+      "id": "tpl_me4l6zw6_fy9zls",
+      "name": "Constant SSR starter",
+      "lines": [
+        {
+          "resourceId": "res_me4l6ycb_qs6r37",
+          "quantity": 3960
+        },
+        {
+          "resourceId": "res_me4l6ycb_x27y3z",
+          "quantity": 1305
+        },
+        {
+          "resourceId": "res_me4l6ycb_rhrbh5",
+          "quantity": 315
+        }
+      ]
+    }
+  ],
+  "todoList": [
+    {
+      "id": "todo_mea9sil9_frmmcw",
+      "name": "Hyper Gift",
+      "category": "Standard",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 50000
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T17:54:31.581Z"
+    },
+    {
+      "id": "todo_mea9taey_bcucai",
+      "name": "Weekly Supply",
+      "category": "Standard",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ofee_saz2hi",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 50000
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T17:55:07.642Z"
+    },
+    {
+      "id": "todo_meaa6mka_u4lopm",
+      "name": "Anchor Recon",
+      "category": "Union",
+      "frequency": "Daily",
+      "rewards": [
+        {
+          "resourceId": "res_meaa3b3g_5tto9g",
+          "quantity": 210
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 75000
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 40
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T18:05:29.914Z"
+    },
+    {
+      "id": "todo_meaab20x_iyrto9",
+      "name": "Anchor Recon (Boss Kill - up to x4/week)",
+      "category": "Standard",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 310000
+        },
+        {
+          "resourceId": "res_meaa3b3g_5tto9g",
+          "quantity": 340
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 50
+        },
+        {
+          "resourceId": "res_me4l6ycb_4ikjij",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9ofee_saz2hi",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_mea9o2hw_m4f7wc",
+          "quantity": 2
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:08:56.577Z"
+    },
+    {
+      "id": "todo_meaafe55_hnu21x",
+      "name": "Union War - Full Win",
+      "category": "Union",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 350000
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 400
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 3
+        },
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_meaa3b3g_5tto9g",
+          "quantity": 500
+        },
+        {
+          "resourceId": "res_mea9ondl_elggps",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_me4l6ycb_wubh5d",
+          "quantity": 4
+        },
+        {
+          "resourceId": "res_me4l6ycb_9p6ih0",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_me4l6ycb_jj4pnw",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_mea9nkfm_fd7ac0",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_mea9nv83_abclue",
+          "quantity": 3
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 2
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:12:18.905Z"
+    },
+    {
+      "id": "todo_meaai5z6_89fniq",
+      "name": "Union Shop Buyout",
+      "category": "Union",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_me4l6ycb_k1kzwq",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 4
+        },
+        {
+          "resourceId": "res_me4l6ycb_4ikjij",
+          "quantity": 8
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 1000000
+        },
+        {
+          "resourceId": "res_mea9o2hw_m4f7wc",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 20
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_mea9mjs9_x8o6ru",
+          "quantity": 15
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:14:28.290Z"
+    },
+    {
+      "id": "todo_meaajvpq_t68hv6",
+      "name": "Arena Shop Buyout",
+      "category": "Standard",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_me4l6ycb_7f5x12",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_me4l6ycb_m7pfg8",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 25
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:15:48.302Z"
+    },
+    {
+      "id": "todo_meaalcuc_3jl5yk",
+      "name": "Summit Arena Shop Buyout",
+      "category": "Standard",
+      "frequency": "Monthly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9mjs9_x8o6ru",
+          "quantity": 50
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_meaal67j_lemebq",
+          "quantity": 5000
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:16:57.156Z"
+    },
+    {
+      "id": "todo_meaatdpz_yp8oqt",
+      "name": "Hyperlink Pass - Basic Clear",
+      "category": "Standard",
+      "frequency": "Monthly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 330000
+        },
+        {
+          "resourceId": "res_mea9f55t_10zxv4",
+          "quantity": 126000
+        },
+        {
+          "resourceId": "res_me4l6ycb_4ikjij",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 300
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 7
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 3
+        },
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_m7pfg8",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 1
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:23:11.543Z"
+    },
+    {
+      "id": "todo_meab7pn2_qlwarq",
+      "name": "Hyperlink Pass - Premium Clear",
+      "category": "Standard",
+      "frequency": "Monthly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 3
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 8
+        },
+        {
+          "resourceId": "res_me4l6ycb_7f5x12",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9f55t_10zxv4",
+          "quantity": 190000
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 500
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_me4l6ycb_k1kzwq",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 640000
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 14
+        },
+        {
+          "resourceId": "res_mea9feaz_4cx7rx",
+          "quantity": 28
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:34:20.174Z"
+    },
+    {
+      "id": "todo_meabfpem_ccbvig",
+      "name": "Phantom Theater (SSS)",
+      "category": "Standard",
+      "frequency": "Daily",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 310000
+        },
+        {
+          "resourceId": "res_me4l6ycb_jj4pnw",
+          "quantity": 5
+        },
+        {
+          "resourceId": "res_me4l6ycb_4ikjij",
+          "quantity": 3
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 15
+        },
+        {
+          "resourceId": "res_me4l6ycb_wubh5d",
+          "quantity": 12
+        },
+        {
+          "resourceId": "res_me4l6ycb_9p6ih0",
+          "quantity": 14
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T18:40:33.118Z"
+    },
+    {
+      "id": "todo_meabs1gd_0v6l6n",
+      "name": "Cage Rumble - Daily Max",
+      "category": "Event",
+      "frequency": "Daily",
+      "rewards": [
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 120
+        },
+        {
+          "resourceId": "res_me4l6ycb_9p6ih0",
+          "quantity": 15
+        },
+        {
+          "resourceId": "res_me4l6ycb_wubh5d",
+          "quantity": 10
+        },
+        {
+          "resourceId": "res_me4l6ycb_n52lbz",
+          "quantity": 6
+        },
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 150000
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T18:50:08.605Z"
+    },
+    {
+      "id": "todo_meabtccv_wjuv0m",
+      "name": "Cage Ruble - Quest Max",
+      "category": "Event",
+      "frequency": "Seasonal",
+      "rewards": [
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 200
+        },
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_mea9mzo3_0jbzl7",
+          "quantity": 50
+        },
+        {
+          "resourceId": "res_mea9mjs9_x8o6ru",
+          "quantity": 60
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T18:51:09.391Z"
+    },
+    {
+      "id": "todo_meac7xcg_uvdpps",
+      "name": "Etherena 5 Wins",
+      "category": "Arena",
+      "frequency": "Daily",
+      "rewards": [
+        {
+          "resourceId": "res_meac5f15_rye88b",
+          "quantity": 650
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T19:02:29.776Z"
+    },
+    {
+      "id": "todo_meac8p24_tz424j",
+      "name": "Etherena Weekly Quests",
+      "category": "Arena",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_meac5f15_rye88b",
+          "quantity": 3600
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T19:03:05.692Z"
+    },
+    {
+      "id": "todo_meac9wmb_5bjb7h",
+      "name": "Etherena Rank-Up Rewards (Mythic)",
+      "category": "Arena",
+      "frequency": "Seasonal",
+      "rewards": [
+        {
+          "resourceId": "res_me4l6ycb_7f5x12",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_k1kzwq",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_meac5f15_rye88b",
+          "quantity": 4900
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T19:04:02.147Z"
+    },
+    {
+      "id": "todo_meaccetu_bctxn0",
+      "name": "Etherena Weekly Reward (Mythic)",
+      "category": "Arena",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 400
+        },
+        {
+          "resourceId": "res_meac5f15_rye88b",
+          "quantity": 2000
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T19:05:59.058Z"
+    },
+    {
+      "id": "todo_meachfvs_348t42",
+      "name": "Etherena Monthly Reward (Mythic)",
+      "category": "Arena",
+      "frequency": "Monthly",
+      "rewards": [
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 800
+        },
+        {
+          "resourceId": "res_meac5f15_rye88b",
+          "quantity": 4000
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T19:09:53.704Z"
+    },
+    {
+      "id": "todo_meaciuzn_dr8hdt",
+      "name": "Summit Arena Weekly Quest",
+      "category": "Arena",
+      "frequency": "Weekly",
+      "rewards": [
+        {
+          "resourceId": "res_meaciq0g_3yh9im",
+          "quantity": 600
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T19:10:59.939Z"
+    },
+    {
+      "id": "todo_meacsb30_vhij27",
+      "name": "Summit Arena Rank Up Rewards (Mythic)",
+      "category": "Arena",
+      "frequency": "Seasonal",
+      "rewards": [
+        {
+          "resourceId": "res_me4l6ycb_7f5x12",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_k1kzwq",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_4zihmy",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 300
+        },
+        {
+          "resourceId": "res_mea9gnov_ad2icd",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_mea9genb_gsis3i",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_me4l6ycb_figrh8",
+          "quantity": 1
+        },
+        {
+          "resourceId": "res_meaciq0g_3yh9im",
+          "quantity": 3000
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T19:18:20.700Z"
+    },
+    {
+      "id": "todo_meacwll6_z49935",
+      "name": "Summit Arena Season Settlement",
+      "category": "Arena",
+      "frequency": "Seasonal",
+      "rewards": [
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 2000
+        },
+        {
+          "resourceId": "res_meaciq0g_3yh9im",
+          "quantity": 5000
+        }
+      ],
+      "complete": false,
+      "createdAt": "2025-08-13T19:21:40.938Z"
+    },
+    {
+      "id": "todo_mead066w_99wh5m",
+      "name": "Infinity Train Daily (Max)",
+      "category": "Event",
+      "frequency": "Daily",
+      "rewards": [
+        {
+          "resourceId": "res_mea9ev9d_wbiryl",
+          "quantity": 300000
+        },
+        {
+          "resourceId": "res_mea9nkfm_fd7ac0",
+          "quantity": 30
+        },
+        {
+          "resourceId": "res_mea9nv83_abclue",
+          "quantity": 9
+        },
+        {
+          "resourceId": "res_mea9o2hw_m4f7wc",
+          "quantity": 2
+        },
+        {
+          "resourceId": "res_mea9ondl_elggps",
+          "quantity": 100
+        },
+        {
+          "resourceId": "res_meaal67j_lemebq",
+          "quantity": 150
+        },
+        {
+          "resourceId": "res_mea9fsgw_5qtbcf",
+          "quantity": 100
+        }
+      ],
+      "complete": true,
+      "createdAt": "2025-08-13T19:24:27.608Z"
+    }
+  ],
+  "categories": [
+    "Standard",
+    "Event",
+    "Union",
+    "Arena"
   ]
+
+
+  
 }
 
 

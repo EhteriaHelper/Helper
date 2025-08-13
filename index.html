@@ -19,6 +19,7 @@
         <button class="tab" data-target="#templates" role="tab">Templates</button>
         <button class="tab" data-target="#inventory" role="tab">Inventory</button>
         <button class="tab" data-target="#assignments" role="tab">Assignments</button>
+        <button class="tab" data-target="#todo" role="tab">To-Do List</button>
       </nav>
     </header>
 
@@ -285,6 +286,141 @@
           </table>
         </div>
       </section>
+
+      <!-- To-Do List -->
+      <section id="todo" class="panel" role="tabpanel">
+        <h2>To-Do List</h2>
+        <p class="muted">Track daily, weekly, and monthly tasks with rewards.</p>
+        
+        <form id="todo-form" class="card form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="todo-name">Event Name</label>
+            <input id="todo-name" name="name" type="text" required placeholder="e.g., Daily Login" />
+          </div>
+          <div class="form-field">
+            <label for="todo-category">Category</label>
+            <select id="todo-category" name="category" required>
+              <option value="Standard">Standard</option>
+              <option value="Event">Event</option>
+              <option value="Union">Union</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="todo-frequency">Frequency</label>
+            <select id="todo-frequency" name="frequency" required>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Seasonal">Seasonal</option>
+            </select>
+          </div>
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <label>Rewards</label>
+            <div id="todo-rewards" class="rewards-container">
+              <div class="reward-row">
+                <select class="reward-resource" required>
+                  <option value="">Select Resource</option>
+                </select>
+                <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required />
+                <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+              </div>
+            </div>
+            <button type="button" id="add-reward" class="btn" style="margin-top: 8px;">Add Reward</button>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add To-Do Item</button>
+          </div>
+        </form>
+
+        <!-- Category Management -->
+        <div class="card">
+          <div class="inv-header" style="cursor: pointer;">
+            <div class="caret"></div>
+            <div class="inv-title">Category Management</div>
+            <span class="muted" style="font-size: 12px;">Manage custom categories for to-do items</span>
+          </div>
+          <div class="inv-content">
+            <form id="category-form" class="form-grid" autocomplete="off">
+              <div class="form-field">
+                <label for="category-name">Category Name</label>
+                <input id="category-name" name="name" type="text" required placeholder="e.g., Weekly Challenge" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Add Category</button>
+              </div>
+            </form>
+
+            <div class="table-scroll" style="margin-top: 16px;">
+              <table class="table" id="categories-table">
+                <thead>
+                  <tr>
+                    <th>Category Name</th>
+                    <th>Usage Count</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card toolbar">
+          <div class="form-field">
+            <label for="todo-filter-frequency">Filter by frequency</label>
+            <select id="todo-filter-frequency">
+              <option value="">All</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Seasonal">Seasonal</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="todo-filter-category">Filter by category</label>
+            <select id="todo-filter-category">
+              <option value="">All</option>
+              <option value="Standard">Standard</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="todo-filter-reward-type">Filter by reward type</label>
+            <select id="todo-filter-reward-type">
+              <option value="">All</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="todo-sort-frequency">Sort by frequency</label>
+            <select id="todo-sort-frequency">
+              <option value="asc">Daily → Monthly</option>
+              <option value="desc">Monthly → Daily</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button id="todo-filter-clear" class="btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table" id="todo-table">
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Category</th>
+                <th>Frequency</th>
+                <th>Rewards</th>
+                <th>Complete<label class="muted" style="font-weight: normal; margin-left: 8px;"><input id="todo-hide-completed" type="checkbox" /> <span id="todo-hidden-count" class="muted" style="margin-left: 4px;"></span></label></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="todo-empty" class="empty-state" hidden>
+          <p>No to-do items yet. Add one above.</p>
+        </div>
+      </section>
     </main>
 
     <!-- Character Edit Modal -->
@@ -295,7 +431,8 @@
           <h3 id="character-modal-title">Edit Character</h3>
           <button class="btn" type="button" data-close aria-label="Close">✕</button>
         </div>
-        <form id="character-edit-form" class="form-grid">
+        <div class="modal-body">
+          <form id="character-edit-form" class="form-grid">
           <input type="hidden" id="character-edit-id" />
           <div class="form-field">
             <label for="character-edit-name">Name</label>
@@ -347,6 +484,7 @@
             <button type="submit" class="btn primary">Save</button>
           </div>
         </form>
+        </div>
       </div>
     </div>
 
@@ -358,7 +496,8 @@
           <h3 id="resource-modal-title">Edit Resource</h3>
           <button class="btn" type="button" data-close aria-label="Close">✕</button>
         </div>
-        <form id="resource-edit-form" class="form-grid">
+        <div class="modal-body">
+          <form id="resource-edit-form" class="form-grid">
           <input type="hidden" id="resource-edit-id" />
           <div class="form-field">
             <label for="resource-edit-name">Name</label>
@@ -386,6 +525,60 @@
             <button type="submit" class="btn primary">Save</button>
           </div>
         </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- To-Do Edit Modal -->
+    <div id="todo-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="todo-modal-title">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog card">
+        <div class="modal-header">
+          <h3 id="todo-modal-title">Edit To-Do Item</h3>
+          <button class="btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="todo-edit-form" class="form-grid">
+          <input type="hidden" id="todo-edit-id" />
+          <div class="form-field">
+            <label for="todo-edit-name">Event Name</label>
+            <input id="todo-edit-name" name="name" type="text" required />
+          </div>
+          <div class="form-field">
+            <label for="todo-edit-category">Category</label>
+            <select id="todo-edit-category" name="category" required>
+              <option value="Standard">Standard</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="todo-edit-frequency">Frequency</label>
+            <select id="todo-edit-frequency" name="frequency" required>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Seasonal">Seasonal</option>
+            </select>
+          </div>
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <label>Rewards</label>
+            <div id="todo-edit-rewards" class="rewards-container">
+              <div class="reward-row">
+                <select class="reward-resource" required>
+                  <option value="">Select Resource</option>
+                </select>
+                <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required />
+                <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+              </div>
+            </div>
+            <button type="button" id="add-edit-reward" class="btn" style="margin-top: 8px;">Add Reward</button>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" data-close>Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+        </div>
       </div>
     </div>
 

@@ -39,6 +39,8 @@
     inventory: 'mt_inventory',
     assignments: 'mt_assignments',
     templates: 'mt_templates',
+    todoList: 'mt_todoList',
+    categories: 'mt_categories',
   };
 
   const store = {
@@ -57,6 +59,12 @@
     getTemplates() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.templates) || '[]'); },
     setTemplates(list) { localStorage.setItem(STORAGE_KEYS.templates, JSON.stringify(list)); },
 
+    getTodoList() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.todoList) || '[]'); },
+    setTodoList(list) { localStorage.setItem(STORAGE_KEYS.todoList, JSON.stringify(list)); },
+
+    getCategories() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.categories) || '["Standard", "Event", "Union"]'); },
+    setCategories(list) { localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(list)); },
+
     resetAll() {
       Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
     },
@@ -67,6 +75,9 @@
         resources: this.getResources(),
         inventory: this.getInventory(),
         assignments: this.getAssignments(),
+        templates: this.getTemplates(),
+        todoList: this.getTodoList(),
+        categories: this.getCategories(),
         version: 1,
         exportedAt: new Date().toISOString(),
       }, null, 2);
@@ -79,6 +90,9 @@
       this.setResources(Array.isArray(data.resources) ? data.resources : []);
       this.setInventory(data.inventory && typeof data.inventory === 'object' ? data.inventory : {});
       this.setAssignments(Array.isArray(data.assignments) ? data.assignments : []);
+      this.setTemplates(Array.isArray(data.templates) ? data.templates : []);
+      this.setTodoList(Array.isArray(data.todoList) ? data.todoList : []);
+      this.setCategories(Array.isArray(data.categories) ? data.categories : ['Standard', 'Event', 'Union']);
     }
   };
 
@@ -227,6 +241,9 @@
     renderAssignments();
     renderDashboard();
     refreshAssignmentSelectors();
+    refreshTodoResourceSelectors();
+    refreshTodoRewardTypeFilter();
+    refreshCategorySelectors();
   }
 
   function renderResources() {
@@ -295,6 +312,9 @@
     renderAssignments();
     renderDashboard();
     refreshAssignmentSelectors();
+    refreshTodoResourceSelectors();
+    refreshTodoRewardTypeFilter();
+    refreshCategorySelectors();
   }
 
   function editResource(resourceId) {
@@ -496,6 +516,11 @@
 
     const emptyEl = byId('assignments-empty');
     emptyEl.hidden = characters.length > 0 && resources.length > 0;
+    
+    // Also refresh to-do resource selectors
+    refreshTodoResourceSelectors();
+    refreshTodoRewardTypeFilter();
+    refreshCategorySelectors();
   }
 
   function onAssignmentSubmit(e) {
@@ -805,6 +830,7 @@
     const hasAnyData = store.getCharacters().length > 0
       || store.getResources().length > 0
       || store.getAssignments().length > 0
+      || store.getTodoList().length > 0
       || Object.keys(store.getInventory()).length > 0;
     if (hasAnyData) return;
 
@@ -816,6 +842,8 @@
 
       const seededCharacters = Array.isArray(seed.characters) ? seed.characters : [];
       const seededResources = Array.isArray(seed.resources) ? seed.resources : [];
+      const seededCategories = Array.isArray(seed.categories) ? seed.categories : ['Standard', 'Event', 'Union', 'Arena'];
+      const seededTodoList = Array.isArray(seed.todoList) ? seed.todoList : [];
 
       const characters = seededCharacters.map((c) => ({
         id: c.id || generateId('char'),
@@ -850,11 +878,47 @@
         store.setTemplates(normalized);
       }
 
+      // Seed categories
+      if (seededCategories.length > 0) {
+        store.setCategories(seededCategories);
+      }
+
       if (characters.length === 0 && resources.length === 0) return;
 
       store.setCharacters(characters);
       store.setResources(resources);
+      
+      // Seed to-do list if resources exist
+      if (seededTodoList.length > 0 && resources.length > 0) {
+        // Normalize to-do items to ensure they have valid resource references
+        const normalizedTodoList = seededTodoList.map((todo) => {
+          // Filter out rewards that reference non-existent resources
+          const validRewards = todo.rewards.filter((reward) => 
+            resources.some((r) => r.id === reward.resourceId)
+          );
+          
+          return {
+            id: todo.id || generateId('todo'),
+            name: String(todo.name || '').trim() || 'Untitled Task',
+            category: seededCategories.includes(todo.category) ? todo.category : 'Standard',
+            frequency: ['Daily', 'Weekly', 'Monthly', 'Seasonal'].includes(todo.frequency) ? todo.frequency : 'Daily',
+            rewards: validRewards.length > 0 ? validRewards : [],
+            complete: false,
+            createdAt: todo.createdAt || new Date().toISOString()
+          };
+        }).filter((todo) => todo.name && todo.rewards.length > 0); // Only keep valid to-do items
+        
+        if (normalizedTodoList.length > 0) {
+          store.setTodoList(normalizedTodoList);
+        }
+      }
+      
       // inventory/assignments left empty by default
+      
+      // Refresh to-do resource selectors after seeding
+      refreshTodoResourceSelectors();
+      refreshTodoRewardTypeFilter();
+      refreshCategorySelectors();
     } catch (_) {
       // ignore seeding errors (likely due to file:// or missing file)
     }
@@ -868,6 +932,8 @@
     refreshTemplateSelector();
     refreshAssignmentSelectors();
     renderAssignments();
+    renderTodoList();
+    renderCategories();
     renderDashboard();
   }
 
@@ -1032,6 +1098,845 @@
     renderDashboard();
   }
 
+  // ---------- To-Do List ----------
+  function setupTodoList() {
+    // Populate resource selectors
+    refreshTodoResourceSelectors();
+    
+    // Add reward button
+    byId('add-reward').addEventListener('click', (e) => {
+      e.preventDefault();
+      addTodoRewardRow();
+    });
+    
+    // Form submission
+    byId('todo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveTodoFromForm();
+    });
+
+    // Populate reward type filter
+    refreshTodoRewardTypeFilter();
+    
+    // Populate category selectors
+    refreshCategorySelectors();
+    
+    // Filter and sort event listeners
+    byId('todo-filter-frequency').addEventListener('change', renderTodoList);
+    byId('todo-filter-category').addEventListener('change', renderTodoList);
+    byId('todo-filter-reward-type').addEventListener('change', renderTodoList);
+    byId('todo-sort-frequency').addEventListener('change', renderTodoList);
+    byId('todo-filter-clear').addEventListener('click', (e) => {
+      e.preventDefault();
+      byId('todo-filter-frequency').value = '';
+      byId('todo-filter-category').value = '';
+      byId('todo-filter-reward-type').value = '';
+      byId('todo-sort-frequency').value = 'asc';
+      renderTodoList();
+    });
+
+    // Hide completed toggle
+    const hideCompletedEl = byId('todo-hide-completed');
+    if (hideCompletedEl) {
+      hideCompletedEl.checked = localStorage.getItem('mt_todo_hide_completed') === '1';
+      hideCompletedEl.addEventListener('change', (e) => {
+        localStorage.setItem('mt_todo_hide_completed', e.target.checked ? '1' : '0');
+        renderTodoList();
+      });
+    }
+
+    // Category management
+    byId('category-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveCategoryFromForm();
+    });
+
+    // Category management collapsible will be set up after categories are rendered
+  }
+
+  function refreshTodoResourceSelectors() {
+    const resources = store.getResources();
+    const selectors = selectAll('.reward-resource');
+    
+    selectors.forEach(selector => {
+      const currentValue = selector.value;
+      selector.innerHTML = '<option value="">Select Resource</option>';
+      
+      // Group resources by category
+      const groups = {};
+      resources.forEach(resource => {
+        const cat = (resource.category && String(resource.category).trim()) || 'Uncategorized';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(resource);
+      });
+      
+      // Sort categories alphabetically
+      const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+      
+      // Add optgroups for each category
+      categoryNames.forEach(category => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = category;
+        
+        // Sort resources within each category by quality and name
+        const qualityOrder = { Blue: 0, Purple: 1, Orange: 2, Red: 3 };
+        const sortedResources = groups[category].sort((a, b) => {
+          const qa = qualityOrder[a.quality] ?? 99;
+          const qb = qualityOrder[b.quality] ?? 99;
+          if (qa !== qb) return qa - qb;
+          return a.name.localeCompare(b.name);
+        });
+        
+        sortedResources.forEach(resource => {
+          const option = document.createElement('option');
+          option.value = resource.id;
+          option.textContent = `${resource.name} (${resource.quality})`;
+          optgroup.appendChild(option);
+        });
+        
+        selector.appendChild(optgroup);
+      });
+      
+      if (currentValue) {
+        selector.value = currentValue;
+      }
+    });
+  }
+
+  function refreshTodoRewardTypeFilter() {
+    const resources = store.getResources();
+    const filterSelect = byId('todo-filter-reward-type');
+    if (!filterSelect) return;
+    
+    const currentValue = filterSelect.value;
+    
+    // Get unique resource categories
+    const categories = new Set();
+    resources.forEach(resource => {
+      if (resource.category && resource.category.trim()) {
+        categories.add(resource.category.trim());
+      }
+    });
+    
+    // Clear and repopulate
+    filterSelect.innerHTML = '<option value="">All</option>';
+    
+    // Add category options sorted alphabetically
+    Array.from(categories).sort().forEach(category => {
+      const option = document.createElement('option');
+      option.value = category;
+      option.textContent = category;
+      filterSelect.appendChild(option);
+    });
+    
+    // Restore previous selection if possible
+    if (currentValue && Array.from(categories).includes(currentValue)) {
+      filterSelect.value = currentValue;
+    }
+  }
+
+  function refreshCategorySelectors() {
+    const categories = store.getCategories();
+    
+    // Refresh to-do form category selector
+    const todoCategorySelect = byId('todo-category');
+    if (todoCategorySelect) {
+      const currentValue = todoCategorySelect.value;
+      todoCategorySelect.innerHTML = '';
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        todoCategorySelect.appendChild(option);
+      });
+      if (currentValue && categories.includes(currentValue)) {
+        todoCategorySelect.value = currentValue;
+      }
+    }
+    
+    // Refresh to-do filter category selector
+    const todoFilterCategorySelect = byId('todo-filter-category');
+    if (todoFilterCategorySelect) {
+      const currentValue = todoFilterCategorySelect.value;
+      todoFilterCategorySelect.innerHTML = '<option value="">All</option>';
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        todoFilterCategorySelect.appendChild(option);
+      });
+      if (currentValue && categories.includes(currentValue)) {
+        todoFilterCategorySelect.value = currentValue;
+      }
+    }
+    
+    // Refresh to-do edit modal category selector
+    const todoEditCategorySelect = byId('todo-edit-category');
+    if (todoEditCategorySelect) {
+      const currentValue = todoEditCategorySelect.value;
+      todoEditCategorySelect.innerHTML = '';
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        todoEditCategorySelect.appendChild(option);
+      });
+      if (currentValue && categories.includes(currentValue)) {
+        todoEditCategorySelect.value = currentValue;
+      }
+    }
+  }
+
+  function saveCategoryFromForm() {
+    const name = byId('category-name').value.trim();
+    if (!name) return;
+    
+    const categories = store.getCategories();
+    
+    // Check if category already exists
+    if (categories.includes(name)) {
+      alert('Category already exists');
+      return;
+    }
+    
+    // Add new category
+    categories.push(name);
+    store.setCategories(categories);
+    
+    // Reset form
+    byId('category-form').reset();
+    
+    // Refresh all category selectors and render
+    refreshCategorySelectors();
+    renderCategories();
+  }
+
+  function deleteCategory(categoryName) {
+    const todoList = store.getTodoList();
+    const usageCount = todoList.filter(todo => todo.category === categoryName).length;
+    
+    if (usageCount > 0) {
+      if (!confirm(`Cannot delete category "${categoryName}" - it is used by ${usageCount} to-do item(s). Please reassign those items first.`)) {
+        return;
+      }
+    }
+    
+    if (!confirm(`Are you sure you want to delete the category "${categoryName}"?`)) {
+      return;
+    }
+    
+    const categories = store.getCategories().filter(cat => cat !== categoryName);
+    store.setCategories(categories);
+    
+    // Refresh all category selectors and render
+    refreshCategorySelectors();
+    renderCategories();
+  }
+
+  function renderCategories() {
+    const categories = store.getCategories();
+    const tbody = select('#categories-table tbody');
+    const todoList = store.getTodoList();
+    
+    tbody.innerHTML = categories.map(category => {
+      const usageCount = todoList.filter(todo => todo.category === category).length;
+      const isDefault = ['Standard', 'Event', 'Union'].includes(category);
+      
+      return `
+        <tr>
+          <td>${category}${isDefault ? ' <span class="chip">Default</span>' : ''}</td>
+          <td>${usageCount}</td>
+          <td class="actions">
+            ${!isDefault ? `<button class="btn small danger" onclick="deleteCategory('${category}')">Delete</button>` : ''}
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    // Set up category management collapsible after rendering
+    setupCategoryCollapsible();
+  }
+
+  function setupCategoryCollapsible() {
+    const categoryHeader = select('#todo .inv-header');
+    if (!categoryHeader) return;
+    
+    // Remove any existing event listeners to prevent duplicates
+    const newHeader = categoryHeader.cloneNode(true);
+    categoryHeader.parentNode.replaceChild(newHeader, categoryHeader);
+    
+    // Restore collapsed state from localStorage
+    const isCollapsed = localStorage.getItem('mt_todo_categories_collapsed') === '1';
+    if (isCollapsed) {
+      newHeader.closest('.card').classList.add('collapsed');
+    }
+    
+    // Add click event listener
+    newHeader.addEventListener('click', () => {
+      const card = newHeader.closest('.card');
+      card.classList.toggle('collapsed');
+      
+      // Save collapsed state to localStorage
+      localStorage.setItem('mt_todo_categories_collapsed', card.classList.contains('collapsed') ? '1' : '0');
+    });
+  }
+
+  function addTodoRewardRow() {
+    const container = byId('todo-rewards');
+    const newRow = document.createElement('div');
+    newRow.className = 'reward-row';
+    
+    const resources = store.getResources();
+    
+    // Create the basic structure
+    newRow.innerHTML = `
+      <select class="reward-resource" required>
+        <option value="">Select Resource</option>
+      </select>
+      <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required />
+      <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+    `;
+    
+    // Populate the select with grouped resources
+    const select = newRow.querySelector('.reward-resource');
+    
+    // Group resources by category
+    const groups = {};
+    resources.forEach(resource => {
+      const cat = (resource.category && String(resource.category).trim()) || 'Uncategorized';
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(resource);
+    });
+    
+    // Sort categories alphabetically
+    const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+    
+    // Add optgroups for each category
+    categoryNames.forEach(category => {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = category;
+      
+      // Sort resources within each category by quality and name
+      const qualityOrder = { Blue: 0, Purple: 1, Orange: 2, Red: 3 };
+      const sortedResources = groups[category].sort((a, b) => {
+        const qa = qualityOrder[a.quality] ?? 99;
+        const qb = qualityOrder[b.quality] ?? 99;
+        if (qa !== qb) return qa - qb;
+        return a.name.localeCompare(b.name);
+      });
+      
+      sortedResources.forEach(resource => {
+        const option = document.createElement('option');
+        option.value = resource.id;
+        option.textContent = `${resource.name} (${resource.quality})`;
+        optgroup.appendChild(option);
+      });
+      
+      select.appendChild(optgroup);
+    });
+    
+    // Add remove functionality
+    newRow.querySelector('.remove-reward').addEventListener('click', () => {
+      if (container.children.length > 1) {
+        container.removeChild(newRow);
+      }
+    });
+    
+    container.appendChild(newRow);
+  }
+
+  function saveTodoFromForm() {
+    const name = byId('todo-name').value.trim();
+    const category = byId('todo-category').value;
+    const frequency = byId('todo-frequency').value;
+    
+    // Collect rewards
+    const rewardRows = selectAll('.reward-row');
+    const rewards = [];
+    
+    for (const row of rewardRows) {
+      const resourceId = row.querySelector('.reward-resource').value;
+      const quantity = parseInt(row.querySelector('.reward-quantity').value);
+      
+      if (resourceId && quantity > 0) {
+        rewards.push({ resourceId, quantity });
+      }
+    }
+    
+    if (rewards.length === 0) {
+      alert('Please add at least one reward');
+      return;
+    }
+    
+    const todoItem = {
+      id: generateId('todo'),
+      name,
+      category,
+      frequency,
+      rewards,
+      complete: false,
+      createdAt: new Date().toISOString()
+    };
+    
+    const currentList = store.getTodoList();
+    store.setTodoList([...currentList, todoItem]);
+    
+    // Reset form
+    byId('todo-form').reset();
+    
+    // Clear all reward rows and reset to just one empty row
+    const container = byId('todo-rewards');
+    container.innerHTML = '';
+    
+    // Add one fresh reward row
+    const newRow = document.createElement('div');
+    newRow.className = 'reward-row';
+    
+    const resources = store.getResources();
+    
+    // Create the basic structure
+    newRow.innerHTML = `
+      <select class="reward-resource" required>
+        <option value="">Select Resource</option>
+      </select>
+      <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required />
+      <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+    `;
+    
+    // Populate the select with grouped resources
+    const select = newRow.querySelector('.reward-resource');
+    
+    // Group resources by category
+    const groups = {};
+    resources.forEach(resource => {
+      const cat = (resource.category && String(resource.category).trim()) || 'Uncategorized';
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(resource);
+    });
+    
+    // Sort categories alphabetically
+    const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+    
+    // Add optgroups for each category
+    categoryNames.forEach(category => {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = category;
+      
+      // Sort resources within each category by quality and name
+      const qualityOrder = { Blue: 0, Purple: 1, Orange: 2, Red: 3 };
+      const sortedResources = groups[category].sort((a, b) => {
+        const qa = qualityOrder[a.quality] ?? 99;
+        const qb = qualityOrder[b.quality] ?? 99;
+        if (qa !== qb) return qa - qb;
+        return a.name.localeCompare(b.name);
+      });
+      
+      sortedResources.forEach(resource => {
+        const option = document.createElement('option');
+        option.value = resource.id;
+        option.textContent = `${resource.name} (${resource.quality})`;
+        optgroup.appendChild(option);
+      });
+      
+      select.appendChild(optgroup);
+    });
+    
+    // Add remove functionality
+    newRow.querySelector('.remove-reward').addEventListener('click', () => {
+      if (container.children.length > 1) {
+        container.removeChild(newRow);
+      }
+    });
+    
+    container.appendChild(newRow);
+    
+    // Re-render
+    renderTodoList();
+  }
+
+  function renderTodoList() {
+    let todoList = store.getTodoList();
+    const tbody = select('#todo-table tbody');
+    const emptyState = byId('todo-empty');
+    
+    if (todoList.length === 0) {
+      tbody.innerHTML = '';
+      emptyState.hidden = false;
+      // Update hidden count to show 0
+      updateHiddenCount(0, 0);
+      return;
+    }
+
+    // Apply filters
+    const frequencyFilter = byId('todo-filter-frequency').value;
+    const categoryFilter = byId('todo-filter-category').value;
+    const rewardTypeFilter = byId('todo-filter-reward-type').value;
+    const hideCompleted = byId('todo-hide-completed').checked;
+
+    // Count items before hiding completed
+    const totalItems = todoList.length;
+    let completedItems = 0;
+
+    todoList = todoList.filter(todo => {
+      // Frequency filter
+      if (frequencyFilter && todo.frequency !== frequencyFilter) return false;
+      
+      // Category filter
+      if (categoryFilter && todo.category !== categoryFilter) return false;
+      
+      // Reward type filter
+      if (rewardTypeFilter) {
+        const resources = store.getResources();
+        const hasMatchingReward = todo.rewards.some(reward => {
+          const resource = resources.find(r => r.id === reward.resourceId);
+          return resource && resource.category === rewardTypeFilter;
+        });
+        if (!hasMatchingReward) return false;
+      }
+      
+      // Count completed items before filtering them out
+      if (todo.complete) {
+        completedItems++;
+      }
+      
+      // Hide completed filter
+      if (hideCompleted && todo.complete) return false;
+      
+      return true;
+    });
+
+    // Apply sorting
+    const sortOrder = byId('todo-sort-frequency').value;
+    const frequencyOrder = { Daily: 0, Weekly: 1, Monthly: 2, Seasonal: 3 };
+    
+    todoList.sort((a, b) => {
+      const aOrder = frequencyOrder[a.frequency] ?? 99;
+      const bOrder = frequencyOrder[b.frequency] ?? 99;
+      
+      if (sortOrder === 'asc') {
+        return aOrder - bOrder;
+      } else {
+        return bOrder - aOrder;
+      }
+    });
+
+    if (todoList.length === 0) {
+      tbody.innerHTML = '';
+      emptyState.hidden = false;
+      // Update hidden count
+      updateHiddenCount(completedItems, totalItems);
+      return;
+    }
+    
+    emptyState.hidden = true;
+    
+    // Update hidden count
+    updateHiddenCount(completedItems, totalItems);
+    
+    tbody.innerHTML = todoList.map(todo => {
+      const resources = store.getResources();
+      const resourceMap = new Map(resources.map(r => [r.id, r]));
+      
+      const rewardsHtml = todo.rewards.map(reward => {
+        const resource = resourceMap.get(reward.resourceId);
+        if (!resource) return '';
+        return `<span class="todo-reward-tag">${resource.name} ×${reward.quantity}</span>`;
+      }).join('');
+      
+      return `
+        <tr>
+          <td>${todo.name}</td>
+          <td><span class="chip type-${todo.category.toLowerCase()}">${todo.category}</span></td>
+          <td><span class="chip">${todo.frequency}</span></td>
+          <td><div class="todo-rewards">${rewardsHtml}</div></td>
+          <td>
+            <div class="todo-status">
+              <input type="checkbox" id="todo-${todo.id}" ${todo.complete ? 'checked' : ''} />
+              <label for="todo-${todo.id}">${todo.complete ? 'Complete' : 'Pending'}</label>
+            </div>
+          </td>
+          <td class="actions">
+            <button class="btn small" onclick="editTodoItem('${todo.id}')">Edit</button>
+            <button class="btn small danger" onclick="deleteTodoItem('${todo.id}')">Delete</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    
+    // Add event listeners for checkboxes
+    todoList.forEach(todo => {
+      const checkbox = byId(`todo-${todo.id}`);
+      if (checkbox) {
+        checkbox.addEventListener('change', (e) => {
+          updateTodoStatus(todo.id, e.target.checked);
+        });
+      }
+    });
+  }
+
+  function updateHiddenCount(completedItems, totalItems) {
+    const hiddenCountEl = byId('todo-hidden-count');
+    if (!hiddenCountEl) return;
+    
+    // Check if the hide completed checkbox is actually checked
+    const hideCompleted = byId('todo-hide-completed').checked;
+    
+    // Only show count if we're actually hiding completed items
+    if (!hideCompleted || completedItems === 0) {
+      hiddenCountEl.textContent = '';
+      return;
+    }
+    
+    // Show count of hidden items
+    hiddenCountEl.textContent = `(${completedItems} hidden)`;
+    
+    // Add tooltip with more details
+    hiddenCountEl.title = `${completedItems} completed items hidden out of ${totalItems} total items`;
+  }
+
+  function updateTodoStatus(todoId, isComplete) {
+    const list = store.getTodoList().map(x => x.id === todoId ? { ...x, complete: !!isComplete } : x);
+    store.setTodoList(list);
+    renderTodoList();
+  }
+
+  function deleteTodoItem(todoId) {
+    if (confirm('Are you sure you want to delete this to-do item?')) {
+      const list = store.getTodoList().filter(x => x.id !== todoId);
+      store.setTodoList(list);
+      refreshTodoResourceSelectors();
+      renderTodoList();
+    }
+  }
+
+  // Make deleteTodoItem globally accessible
+  window.deleteTodoItem = deleteTodoItem;
+  window.editTodoItem = editTodoItem;
+  window.deleteCategory = deleteCategory;
+
+  // Modal toggle function
+  function toggleTodoModal(show) {
+    const modal = byId('todo-modal');
+    if (show) {
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    } else {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  // Edit to-do item function
+  function editTodoItem(todoId) {
+    const todoList = store.getTodoList();
+    const todo = todoList.find(t => t.id === todoId);
+    if (!todo) return;
+
+    // Clear the edit form completely first
+    byId('todo-edit-form').reset();
+    
+    // Populate the edit form
+    byId('todo-edit-id').value = todo.id;
+    byId('todo-edit-name').value = todo.name;
+    byId('todo-edit-category').value = todo.category;
+    byId('todo-edit-frequency').value = todo.frequency;
+
+    // Clear and populate rewards
+    const rewardsContainer = byId('todo-edit-rewards');
+    rewardsContainer.innerHTML = '';
+    
+    // Ensure we have at least one reward row
+    if (todo.rewards.length === 0) {
+      // Add a default empty row if no rewards exist
+      addEditRewardRow();
+    } else {
+      // Populate with existing rewards
+      todo.rewards.forEach((reward, index) => {
+        const rewardRow = document.createElement('div');
+        rewardRow.className = 'reward-row';
+        
+        const resources = store.getResources();
+        
+        // Group resources by category
+        const groups = {};
+        resources.forEach(resource => {
+          const cat = (resource.category && String(resource.category).trim()) || 'Uncategorized';
+          if (!groups[cat]) groups[cat] = [];
+          groups[cat].push(resource);
+        });
+        
+        // Sort categories alphabetically
+        const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+        
+        rewardRow.innerHTML = `
+          <select class="reward-resource" required>
+            <option value="">Select Resource</option>
+          </select>
+          <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required value="${reward.quantity}" />
+          <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+        `;
+        
+        // Populate the select with grouped resources
+        const select = rewardRow.querySelector('.reward-resource');
+        
+        categoryNames.forEach(category => {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = category;
+          
+          // Sort resources within each category by quality and name
+          const qualityOrder = { Blue: 0, Purple: 1, Orange: 2, Red: 3 };
+          const sortedResources = groups[category].sort((a, b) => {
+            const qa = qualityOrder[a.quality] ?? 99;
+            const qb = qualityOrder[b.quality] ?? 99;
+            if (qa !== qb) return qa - qb;
+            return a.name.localeCompare(b.name);
+          });
+          
+          sortedResources.forEach(resource => {
+            const option = document.createElement('option');
+            option.value = resource.id;
+            option.textContent = `${resource.name} (${resource.quality})`;
+            if (resource.id === reward.resourceId) {
+              option.selected = true;
+            }
+            optgroup.appendChild(option);
+          });
+          
+          select.appendChild(optgroup);
+        });
+        
+        // Add remove functionality
+        rewardRow.querySelector('.remove-reward').addEventListener('click', () => {
+          if (rewardsContainer.children.length > 1) {
+            rewardsContainer.removeChild(rewardRow);
+          }
+        });
+        
+        rewardsContainer.appendChild(rewardRow);
+      });
+    }
+
+    // Show the modal
+    toggleTodoModal(true);
+  }
+
+  // Save edited to-do item
+  function saveEditedTodo() {
+    const id = byId('todo-edit-id').value;
+    const name = byId('todo-edit-name').value.trim();
+    const category = byId('todo-edit-category').value;
+    const frequency = byId('todo-edit-frequency').value;
+    
+    // Collect rewards
+    const rewardRows = selectAll('#todo-edit-rewards .reward-row');
+    const rewards = [];
+    
+    for (const row of rewardRows) {
+      const resourceId = row.querySelector('.reward-resource').value;
+      const quantity = parseInt(row.querySelector('.reward-quantity').value);
+      
+      if (resourceId && quantity > 0) {
+        rewards.push({ resourceId, quantity });
+      }
+    }
+    
+    if (rewards.length === 0) {
+      alert('Please add at least one reward');
+      return;
+    }
+    
+    // Update the to-do item
+    const todoList = store.getTodoList();
+    const updatedList = todoList.map(todo => {
+      if (todo.id === id) {
+        return {
+          ...todo,
+          name,
+          category,
+          frequency,
+          rewards
+        };
+      }
+      return todo;
+    });
+    
+    store.setTodoList(updatedList);
+    
+    // Close modal and re-render
+    toggleTodoModal(false);
+    
+    // Clear the edit form to prevent data leakage
+    byId('todo-edit-form').reset();
+    byId('todo-edit-rewards').innerHTML = '';
+    
+    renderTodoList();
+  }
+
+  // Add reward row to edit modal
+  function addEditRewardRow() {
+    const container = byId('todo-edit-rewards');
+    const newRow = document.createElement('div');
+    newRow.className = 'reward-row';
+    
+    const resources = store.getResources();
+    
+    // Create the basic structure
+    newRow.innerHTML = `
+      <select class="reward-resource" required>
+        <option value="">Select Resource</option>
+      </select>
+      <input type="number" class="reward-quantity" min="1" step="1" placeholder="Qty" required />
+      <button type="button" class="btn remove-reward" aria-label="Remove reward">✕</button>
+    `;
+    
+    // Populate the select with grouped resources
+    const select = newRow.querySelector('.reward-resource');
+    
+    // Group resources by category
+    const groups = {};
+    resources.forEach(resource => {
+      const cat = (resource.category && String(resource.category).trim()) || 'Uncategorized';
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(resource);
+    });
+    
+    // Sort categories alphabetically
+    const categoryNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+    
+    // Add optgroups for each category
+    categoryNames.forEach(category => {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = category;
+      
+      // Sort resources within each category by quality and name
+      const qualityOrder = { Blue: 0, Purple: 1, Orange: 2, Red: 3 };
+      const sortedResources = groups[category].sort((a, b) => {
+        const qa = qualityOrder[a.quality] ?? 99;
+        const qb = qualityOrder[b.quality] ?? 99;
+        if (qa !== qb) return qa - qb;
+        return a.name.localeCompare(b.name);
+      });
+      
+      sortedResources.forEach(resource => {
+        const option = document.createElement('option');
+        option.value = resource.id;
+        option.textContent = `${resource.name} (${resource.quality})`;
+        optgroup.appendChild(option);
+      });
+      
+      select.appendChild(optgroup);
+    });
+    
+    // Add remove functionality
+    newRow.querySelector('.remove-reward').addEventListener('click', () => {
+      if (container.children.length > 1) {
+        container.removeChild(newRow);
+      }
+    });
+    
+    container.appendChild(newRow);
+  }
+
   async function init() {
     setupTabs();
     setupDataUtilities();
@@ -1063,6 +1968,9 @@
       renderAssignments();
       renderDashboard();
       refreshAssignmentSelectors();
+      refreshTodoResourceSelectors();
+      refreshTodoRewardTypeFilter();
+      refreshCategorySelectors();
     });
     // Assignments hide-completed toggle
     const hideCompletedEl = byId('assignments-hide-completed');
@@ -1123,6 +2031,23 @@
     byId('resource-form').addEventListener('submit', onResourceSubmit);
     byId('inventory-form').addEventListener('submit', onInventorySubmit);
     byId('assignment-form').addEventListener('submit', onAssignmentSubmit);
+    
+    // To-Do List setup
+    setupTodoList();
+    
+    // To-Do Edit Modal wiring
+    selectAll('#todo-modal [data-close]').forEach((el) => el.addEventListener('click', () => toggleTodoModal(false)));
+    // Also close modal when clicking backdrop
+    byId('todo-modal').querySelector('.modal-backdrop').addEventListener('click', () => toggleTodoModal(false));
+    byId('todo-edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveEditedTodo();
+    });
+    byId('add-edit-reward').addEventListener('click', (e) => {
+      e.preventDefault();
+      addEditRewardRow();
+    });
+    
     renderAll();
   }
 
